@@ -1,6 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
 
 // Print board
 void printBoard(char board[3][3]) {
@@ -13,41 +11,37 @@ void printBoard(char board[3][3]) {
     }
 }
 
-// Convert slot to row & column
-void getPosition(int slot, int *row, int *col) {
-    slot = slot - 1;
-    *row = slot / 3;
-    *col = slot % 3;
+// Check win
+int checkWin(char board[3][3], char symbol) {
+    int i;
+
+    // Rows & Columns
+    for(i = 0; i < 3; i++) {
+        if(board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol)
+            return 1;
+        if(board[0][i] == symbol && board[1][i] == symbol && board[2][i] == symbol)
+            return 1;
+    }
+
+    // Diagonals
+    if(board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol)
+        return 1;
+    if(board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol)
+        return 1;
+
+    return 0;
 }
 
-// Validate move
-int isValidMove(char board[3][3], int row, int col) {
-    if(row < 0 || row > 2 || col < 0 || col > 2)
-        return 0;
-    if(board[row][col] != '-')
-        return 0;
-    return 1;
-}
-
-// Place move
-void placeMove(char board[3][3], int row, int col, char symbol) {
-    board[row][col] = symbol;
-}
-
-// Computer random move
-void computerMove(char board[3][3], char symbol) {
-    int slot, row, col;
-
-    while(1) {
-        slot = (rand() % 9) + 1;  // 1 to 9
-        getPosition(slot, &row, &col);
-
-        if(isValidMove(board, row, col)) {
-            placeMove(board, row, col, symbol);
-            printf("Computer chose slot: %d\n", slot);
-            break;
+// Check draw
+int checkDraw(char board[3][3]) {
+    int i, j;
+    for(i = 0; i < 3; i++) {
+        for(j = 0; j < 3; j++) {
+            if(board[i][j] == '-')
+                return 0;
         }
     }
+    return 1;
 }
 
 int main() {
@@ -57,15 +51,46 @@ int main() {
         {'-', '-', '-'}
     };
 
-    srand(time(0));
+    int row, col;
+    char currentPlayer = 'X';
+    int gameOver = 0;
 
-    printf("Initial Board:\n");
-    printBoard(board);
+    while(!gameOver) {
+        printf("\nCurrent Board:\n");
+        printBoard(board);
 
-    computerMove(board, 'O');
+        printf("Player %c, enter row (0-2) and column (0-2): ", currentPlayer);
+        scanf("%d %d", &row, &col);
 
-    printf("\nBoard after Computer Move:\n");
-    printBoard(board);
+        // Validate move
+        if(row < 0 || row > 2 || col < 0 || col > 2 || board[row][col] != '-') {
+            printf("Invalid move! Try again.\n");
+            continue;
+        }
+
+        // Place move
+        board[row][col] = currentPlayer;
+
+        // Check win
+        if(checkWin(board, currentPlayer)) {
+            printBoard(board);
+            printf("Player %c wins!\n", currentPlayer);
+            gameOver = 1;
+        }
+        // Check draw
+        else if(checkDraw(board)) {
+            printBoard(board);
+            printf("Game is a draw!\n");
+            gameOver = 1;
+        }
+        else {
+            // Switch player
+            if(currentPlayer == 'X')
+                currentPlayer = 'O';
+            else
+                currentPlayer = 'X';
+        }
+    }
 
     return 0;
 }
