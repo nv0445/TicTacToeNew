@@ -1,18 +1,20 @@
 #include <stdio.h>
+#include <stdio.h>
 
-// Function to check if move is valid
-int isValidMove(char board[3][3], int row, int col) {
-    // Check boundaries
-    if(row < 0 || row > 2 || col < 0 || col > 2) {
-        return 0;   // invalid
+// Function to place move on board
+void placeMove(char board[3][3], int row, int col, char symbol) {
+    board[row][col] = symbol;
+}
+
+// Function to display board
+void printBoard(char board[3][3]) {
+    int i, j;
+    for(i = 0; i < 3; i++) {
+        for(j = 0; j < 3; j++) {
+            printf("%c ", board[i][j]);
+        }
+        printf("\n");
     }
-
-    // Check if cell is empty
-    if(board[row][col] != '-') {
-        return 0;   // already occupied
-    }
-
-    return 1;   // valid move
 }
 
 int main() {
@@ -23,6 +25,7 @@ int main() {
     };
 
     int row, col;
+    char symbol;
 
     printf("Enter row (0-2): ");
     scanf("%d", &row);
@@ -30,11 +33,13 @@ int main() {
     printf("Enter column (0-2): ");
     scanf("%d", &col);
 
-    if(isValidMove(board, row, col)) {
-        printf("Valid Move\n");
-    } else {
-        printf("Invalid Move\n");
-    }
+    printf("Enter symbol (X/O): ");
+    scanf(" %c", &symbol);
+
+    placeMove(board, row, col, symbol);
+
+    printf("\nUpdated Board:\n");
+    printBoard(board);
 
     return 0;
 }
