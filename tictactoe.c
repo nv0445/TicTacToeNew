@@ -1,21 +1,21 @@
 #include <stdio.h>
 
-// Function to get slot input
-int getSlot() {
-    int slot;
+// Function to convert slot to row and column
+void getPosition(int slot, int *row, int *col) {
+    slot = slot - 1;        // convert to 0-based index
+    *row = slot / 3;        // row calculation
+    *col = slot % 3;        // column calculation
+}
+
+int main() {
+    int slot, row, col;
 
     printf("Enter slot number (1-9): ");
     scanf("%d", &slot);
 
-    return slot;
-}
+    getPosition(slot, &row, &col);
 
-int main() {
-    int choice;
-
-    choice = getSlot();
-
-    printf("You selected slot: %d\n", choice);
+    printf("Row = %d, Column = %d\n", row, col);
 
     return 0;
 }
