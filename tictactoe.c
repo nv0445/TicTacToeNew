@@ -1,30 +1,21 @@
 #include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
+
+// Function to get slot input
+int getSlot() {
+    int slot;
+
+    printf("Enter slot number (1-9): ");
+    scanf("%d", &slot);
+
+    return slot;
+}
 
 int main() {
-    int toss;
-    char player1, player2;
+    int choice;
 
-    // Generate random number
-    srand(time(0));
-    toss = rand() % 2;   // 0 or 1
+    choice = getSlot();
 
-    if(toss == 0) {
-        player1 = 'X';
-        player2 = 'O';
-
-        printf("Player 1 wins the toss and starts first\n");
-        printf("Player 1 Symbol = %c\n", player1);
-        printf("Player 2 Symbol = %c\n", player2);
-    } else {
-        player1 = 'O';
-        player2 = 'X';
-
-        printf("Player 2 wins the toss and starts first\n");
-        printf("Player 1 Symbol = %c\n", player1);
-        printf("Player 2 Symbol = %c\n", player2);
-    }
+    printf("You selected slot: %d\n", choice);
 
     return 0;
 }
