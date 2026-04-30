@@ -11,53 +11,34 @@ void printBoard(char board[3][3]) {
     }
 }
 
-// Function to check win
-int checkWin(char board[3][3], char symbol) {
-    int i;
+// Function to check draw
+int checkDraw(char board[3][3]) {
+    int i, j;
 
-    // Check rows
     for(i = 0; i < 3; i++) {
-        if(board[i][0] == symbol &&
-           board[i][1] == symbol &&
-           board[i][2] == symbol)
-            return 1;
+        for(j = 0; j < 3; j++) {
+            if(board[i][j] == '-') {
+                return 0;   // still empty cells → not draw
+            }
+        }
     }
 
-    // Check columns
-    for(i = 0; i < 3; i++) {
-        if(board[0][i] == symbol &&
-           board[1][i] == symbol &&
-           board[2][i] == symbol)
-            return 1;
-    }
-
-    // Check diagonals
-    if(board[0][0] == symbol &&
-       board[1][1] == symbol &&
-       board[2][2] == symbol)
-        return 1;
-
-    if(board[0][2] == symbol &&
-       board[1][1] == symbol &&
-       board[2][0] == symbol)
-        return 1;
-
-    return 0;
+    return 1;   // no empty cells → draw
 }
 
 int main() {
     char board[3][3] = {
-        {'X', 'X', 'X'},
-        {'O', '-', 'O'},
-        {'-', '-', '-'}
+        {'X', 'O', 'X'},
+        {'X', 'O', 'O'},
+        {'O', 'X', 'X'}
     };
 
     printBoard(board);
 
-    if(checkWin(board, 'X')) {
-        printf("Player X wins!\n");
+    if(checkDraw(board)) {
+        printf("Game is a Draw!\n");
     } else {
-        printf("No winner yet.\n");
+        printf("Game is not a draw.\n");
     }
 
     return 0;
